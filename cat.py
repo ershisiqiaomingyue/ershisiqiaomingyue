@@ -27,8 +27,8 @@ def cat(dark):
         add(f'<path {style} d="{poses[0]}"><animate attributeName="d" values="{";".join(poses)}" dur="{duration}s" repeatCount="indefinite"/></path>')
 
     def tail(t):
-        sway = 5*sin(2*pi*t)
-        return f'M-21 -24 C-45 -24 -31 {-60+sway:.2f} -50 {-54+sway:.2f} Q-55 {-52+sway:.2f} -55 {-46+sway:.2f}'
+        sway = 3*sin(2*pi*t)
+        return f'M-21 -23 C-44 -23 -31 {-50+sway:.2f} -48 {-50+sway:.2f} Q-56 {-50+sway:.2f} -56 {-42+sway:.2f}'
 
     curve(tail, f'fill="none" stroke="{edge}" stroke-width="10"', 2.25)
     curve(tail, 'fill="none" stroke="#f9fbff" stroke-width="8"', 2.25)
@@ -61,22 +61,19 @@ def cat(dark):
         leg(True,far)
     add(f"""
     <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -.55;0 -1.1;0 -.55;0 0" dur=".5s" repeatCount="indefinite"/>
-    <path d="M-29 -22 C-31 -40 -15 -38 0 -36 Q12 -35 19 -44 C36 -40 28 -17 14 -16 Q5 -16 -7 -15 C-21 -12 -29 -15 -29 -22Z" fill="url(#fur)" stroke="{edge}" stroke-width="1"/>
-    <path d="M-27 -23Q-23 -36 -11 -30L-13 -18Q-23 -15 -27 -23" fill="#fcfdff"/>
+    <path d="M-28 -20 Q-28 -33 -19 -34 L9 -34 Q17 -36 20 -40 Q30 -28 22 -17 Q19 -13 8 -13 H-19 Q-28 -13 -28 -20Z" fill="url(#fur)" stroke="{edge}" stroke-width="1"/>
     """)
-    curve(lambda t: f'M22 -37 C4 -35 -4 {-54+3*sin(2*pi*t):.2f} -23 {-44+4*cos(2*pi*t):.2f} L-16 {-43+4*cos(2*pi*t):.2f} L-19 {-38+4*cos(2*pi*t):.2f} C-6 {-46+3*sin(2*pi*t):.2f} 6 -26 22 -31Z',
+    curve(lambda t: f'M16 -33 C1 -33 -6 {-46+3*sin(2*pi*t):.2f} -24 {-41+3*cos(2*pi*t):.2f} L-19 {-38+3*cos(2*pi*t):.2f} L-23 {-34+3*cos(2*pi*t):.2f} C-7 {-39+3*sin(2*pi*t):.2f} 0 -24 16 -26Z',
           'fill="url(#silk)" stroke="#285bbc" stroke-width=".8"',1.5)
     add(f"""
     <g><animateTransform attributeName="transform" type="rotate" values="-2 23 -37;1 23 -37;-2 23 -37" dur="1s" repeatCount="indefinite"/>
-    <path d="M14 -45 Q17 -35 36 -39 Q38 -29 23 -31 Q14 -32 12 -38Z" fill="url(#silk)"/>
-    <path d="M15 -55 Q13 -73 18 -69 L27 -62 Q32 -63 36 -62 Q44 -74 45 -67 L46 -54 Q54 -41 41 -38 Q27 -34 18 -41 Q10 -46 15 -55Z" fill="url(#fur)" stroke="{edge}" stroke-width="1.2"/>
-    <path d="M18 -57L17 -66L24 -60Z M38 -60L43 -66L43 -57Z" fill="#f6b0b7"/>
-    <ellipse cx="30" cy="-46" rx="4" ry="2" fill="#ffc8c5"/>
-    <g transform="translate(36 -50)"><g>
+    <path d="M9 -34 L11 -57 Q11 -62 15 -59 L22 -53 Q27 -54 32 -53 L39 -60 Q42 -62 42 -57 L43 -42 Q51 -29 36 -26 Q11 -24 9 -34Z" fill="url(#fur)" stroke="{edge}" stroke-width="1.3"/>
+    <path d="M14 -49L14 -56L20 -51Z M34 -51L39 -56L39 -49Z" fill="#ffadae"/>
+    <g transform="translate(32 -40)"><g>
     <animateTransform attributeName="transform" type="scale" values="1 1;1 1;1 .08;1 1;1 1" keyTimes="0;.77;.79;.81;1" dur="4.3s" repeatCount="indefinite"/>
-    <ellipse rx="2.45" ry="3.45" fill="#19324f"/><circle cx=".7" cy="-1.4" r=".9" fill="white"/></g></g>
-    <path fill="#c6858b" d="M45 -47q5 -2 4 1q-2 3 -4 -1"/>
-    <path fill="none" stroke="#637391" stroke-width="1" d="M46 -44q-2 3 -5 1"/>
+    <g fill="#192849"><ellipse cx="-7" rx="2" ry="3"/><ellipse cx="7" rx="1.8" ry="3"/></g></g></g>
+    <path fill="#ed9396" d="M30 -35Q33 -36 36 -35L33 -32Z"/>
+    <path d="M9 -35Q18 -27 34 -29L32 -22Q17 -20 6 -29Z" fill="url(#silk)"/>
     </g></g></g>
     <g opacity="0">
     <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.944444;.966667;.977778;.999;1" dur="18s" repeatCount="indefinite"/>
