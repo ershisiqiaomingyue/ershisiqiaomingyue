@@ -144,19 +144,9 @@ def render(mode,days,langs):
     a('<g id="walk"><animateTransform attributeName="transform" type="translate" values="86 1216;1168 1216;1168 1216;86 1216;86 1216" keyTimes="0;.48;.5;.98;1" dur="36s" repeatCount="indefinite"/><g id="face"><animateTransform attributeName="transform" type="scale" values="1 1;-1 1;1 1;1 1" keyTimes="0;.49;.99;1" calcMode="discrete" dur="36s" repeatCount="indefinite"/>')
     for i in range(3):
         a(f'<path fill="{glow}" transform="translate({-60-10*i} {-10-9*i})" d="M0 -6L2 -1L6 0L1 2L0 6L-1 1L-6 0L-1 -1Z"><animate attributeName="opacity" values="0;1;0" dur="1.2s" begin="-{i*.4}s" repeatCount="indefinite"/></path>')
-    a('<g stroke="#142858" stroke-width="2" stroke-linejoin="round" fill="#fffaf1">')
-    for i,(x,phase) in enumerate([(-20,1),(15,-1),(-18,-1),(18,1)]):
-        a(f'<g transform="translate({x} -15)"><g>')
-        move('translate',f'{-6*phase} 0;0 {-5 if phase==1 else 0};{6*phase} 0;0 {-5 if phase==-1 else 0};{-6*phase} 0',.64)
-        a(f'<path fill="{("#bacbe2" if i<2 else "#fffaf1")}" d="M-5 -6H5V8H9V15H-5Z"/></g></g>')
-    a('<g>');move('translate','0 0;0 -2;0 0',.32)
-    a('<g transform="translate(-23 -24)"><g>');move('rotate','-15;9;-15',1.6)
-    a('<path d="M0 6H-11V0H-17V-15H-22V-20H-29V-14H-36V-24H-31V-29H-18V-25H-10V-7H0Z"/></g></g>')
-    a('<path d="M-27 -12V-27H-21V-32H20V-11H-14V-8H-27Z"/><path d="M10 -31V-57H16V-52H21V-48H32V-53H37V-58H41V-40H46V-29H40V-25H16V-29Z"/>')
-    a('<path stroke="none" fill="#fba5aa" d="M13 -52v8h6ZM38 -52v8h-5Z"/><path fill="#122347" stroke="none" d="M23 -41h4v6h-4zm14 0h4v6h-4z"/><path stroke="#f39698" d="M31 -34h4"/>')
-    a('<path fill="#2965fb" d="M8 -34L32 -27L29 -20L5 -27Z"/><g transform="translate(9 -29)"><g>')
-    move('rotate','-6;8;-6',.85)
-    a('<path fill="#407cff" d="M0 0L-14 -2L-25 -8L-34 -6L-30 -14L-18 -14L-10 -9H0Z"/></g></g></g></g></g></g></svg>')
+    from cat import cat
+    a(cat(dark))
+    a('</g></g></svg>')
     Path(mode+'.svg').write_text('\n'.join(out),encoding='utf8')
 
 if __name__=='__main__':
