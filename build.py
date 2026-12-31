@@ -141,7 +141,7 @@ def render(mode,days,langs):
     a('<rect y="-1110" transform="scale(1 -1)" width="1254" height="73" fill="url(#fade)"/>')
     rect(32,1218,1190,1,line)
     # Feet stay on the shore. Mirror at the two stationary turnaround points.
-    a('<g id="walk"><animateTransform attributeName="transform" type="translate" values="86 1216;1168 1216;1168 1216;86 1216;86 1216" keyTimes="0;.48;.5;.98;1" dur="36s" repeatCount="indefinite"/><g id="face"><animateTransform attributeName="transform" type="scale" values="1 1;-1 1;1 1;1 1" keyTimes="0;.49;.99;1" calcMode="discrete" dur="36s" repeatCount="indefinite"/>')
+    a('<g id="walk"><animateTransform attributeName="transform" type="translate" values="86 1216;1168 1216;1168 1216;86 1216;86 1216" keyTimes="0;.472222222;.5;.972222222;1" dur="36s" repeatCount="indefinite"/><g id="face"><animateTransform attributeName="transform" type="scale" values="1 1;-1 1;1 1;1 1" keyTimes="0;.486111111;.986111111;1" calcMode="discrete" dur="36s" repeatCount="indefinite"/>')
     for i in range(3):
         a(f'<path fill="{glow}" transform="translate({-60-10*i} {-10-9*i})" d="M0 -6L2 -1L6 0L1 2L0 6L-1 1L-6 0L-1 -1Z"><animate attributeName="opacity" values="0;1;0" dur="1.2s" begin="-{i*.4}s" repeatCount="indefinite"/></path>')
     from cat import cat
